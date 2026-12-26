@@ -83,6 +83,17 @@ app.delete("/students/:id", (req, res) => {
     const [deleted] = students.splice(index, 1);
     res.json({ message: "Student deleted", student: deleted });
 });
+app.use((req, res) => {
+    res.status(404).json({ error: "Route not found" });
+});
+
+app.use((err, req, res, next) => {
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).json({ error: "Invalid JSON" });
+    }
+    console.error(err);
+    res.status(500).json({ error: "Something went wrong" });
+});
 app.listen(3000 ,()=>{
     console.log("Listening on port 3000");
 })
