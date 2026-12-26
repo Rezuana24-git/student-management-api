@@ -52,6 +52,26 @@ app.post("/students",(req,res)=>{
     students.push(student);
     res.status(201).json(student)
 });
+app.put("/students/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const stud = students.find((s) => s.id === id);
+
+    if (!stud) {
+        return res.status(404).json({ error: "Student not found" });
+    }
+
+    const { name, age, department } = req.body || {};
+
+    if (!name || !age || !department) {
+        return res.status(400).json({ error: "name, age and department are required" });
+    }
+
+    stud.name = name;
+    stud.age = age;
+    stud.department = department;
+
+    res.json(stud);
+});
 app.listen(3000 ,()=>{
     console.log("Listening on port 3000");
 })
