@@ -39,7 +39,7 @@ app.get("/students/:id",(req,res)=>{
 app.post("/students",(req,res)=>{
     const{name,age,department}= req.body || {};
     if(!name || !age || !department){
-       return res.status(400).json({error:"bad request"})
+       return res.status(400).json({error:"name, age and department are required"})
     }
     const n =students.length
     const id = n === 0 ? 1 : students[n -1].id + 1;
