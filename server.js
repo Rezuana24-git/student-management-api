@@ -35,6 +35,23 @@ app.get("/students/:id",(req,res)=>{
     }
     res.json(stud)
 })
+
+app.post("/students",(req,res)=>{
+    const{name,age,department}= req.body || {};
+    if(!name || !age || !department){
+       return res.status(400).json({error:"bad request"})
+    }
+    const n =students.length
+    const id = n === 0 ? 1 : students[n -1].id + 1;
+    const student = {
+        id,
+        name,
+        age,
+        department
+    };
+    students.push(student);
+    res.status(201).json(student)
+});
 app.listen(3000 ,()=>{
     console.log("Listening on port 3000");
 })
