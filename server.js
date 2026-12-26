@@ -72,6 +72,17 @@ app.put("/students/:id", (req, res) => {
 
     res.json(stud);
 });
+app.delete("/students/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = students.findIndex((s) => s.id === id);
+
+    if (index === -1) {
+        return res.status(404).json({ error: "Student not found" });
+    }
+
+    const [deleted] = students.splice(index, 1);
+    res.json({ message: "Student deleted", student: deleted });
+});
 app.listen(3000 ,()=>{
     console.log("Listening on port 3000");
 })
